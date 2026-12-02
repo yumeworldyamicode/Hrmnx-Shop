@@ -1,76 +1,20 @@
-/* Hrmnx Shop storefront. Catalog and artists are loaded from the Hrmnx Supabase database. */
-(() => {
-  "use strict";
-  const config = window.HRMNX_SHOP_CONFIG || {
-    supabaseUrl: "https://bftgnubawqwvpbqkldpm.supabase.co",
-    supabaseAnonKey: "sb_publishable_Uoky_Y8iSnzCu0wOa5_y-w_McGOJcJ4"
-  };
-  const $ = (id) => document.getElementById(id);
-  const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const money = (value,currency="EUR") => value == null || value === "" ? "" : new Intl.NumberFormat(undefined,{style:"currency",currency}).format(Number(value));
-  const client = window.supabase?.createClient(config.supabaseUrl,config.supabaseAnonKey);
-  let products = [], artists = [];
-  function artistHref(slug){return "artist.html?artist="+encodeURIComponent(slug);}
-  function productHref(slug){return "product.html?product="+encodeURIComponent(slug);}
-  function productCard(p){
-    const image=p.image_url?'<img src="'+escapeHTML(p.image_url)+'" alt="'+escapeHTML(p.name)+'" loading="lazy">':'<div class="product-placeholder"><span>'+escapeHTML(p.artist_name||"HRMNX")+'</span><small>'+escapeHTML(p.format||"OFFICIAL EDITION")+'</small></div>';
-    return '<article class="product-card"><a class="product-image" href="'+productHref(p.slug)+'">'+image+'<span class="product-kind">'+escapeHTML(p.format||"Physical edition")+'</span></a><div class="product-meta"><div><a href="'+productHref(p.slug)+'" class="product-name">'+escapeHTML(p.name)+'</a><a class="product-detail" href="'+artistHref(p.artist_slug)+'">'+escapeHTML(p.artist_name||"Hrmnx Artist")+'</a><p class="product-edition">'+escapeHTML(p.edition||"")+'</p></div><span class="product-price">'+(p.price!=null?escapeHTML(money(p.price,p.currency||"EUR")):'<small>COMING SOON</small>')+'</span></div><a class="product-action" href="'+productHref(p.slug)+'">View product <span>↗</span></a></article>';
-  }
-  function renderProducts(list){
-    const grid=$("product-grid"),status=$("catalog-status"); if(!grid)return;
-    if(!list.length){grid.innerHTML='<div class="empty-state"><strong>The collection is being prepared.</strong><p>New official products will appear here as soon as they are published.</p></div>';if(status)status.textContent="";return;}
-    if(status)status.textContent="";
-    grid.innerHTML=list.map(productCard).join("");
-  }
-  function renderArtists(){
-    const grid=$("artist-grid");if(!grid)return;
-    if(!artists.length){grid.innerHTML='<p class="empty-state">Artist shops are being prepared.</p>';return;}
-    grid.innerHTML=artists.map(a=>{
-      const image=a.banner_url||a.avatar_url;
-      const count=products.filter(p=>p.artist_slug===a.slug).length;
-      return '<a class="artist-card" href="'+artistHref(a.slug)+'">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy">':'<div class="artist-placeholder">'+escapeHTML(a.name)+'</div>')+'<span class="artist-card-shade"></span><span class="artist-card-info"><strong>'+escapeHTML(a.name)+'</strong><small>'+count+' '+(count===1?'PRODUCT':'PRODUCTS')+'</small></span><span class="artist-arrow">↗</span></a>';
-    }).join("");
-  }
-  async function loadAds(){
-    const wrap=$("shop-ads");if(!wrap||!client)return;
-    try{
-      const {data,error}=await client.from("shop_ads").select("id,title,image_url,link_url,placement").eq("is_active",true).in("placement",["homepage","both"]).order("sort_order",{ascending:true});
-      if(error)throw error;
-      if(!data?.length){wrap.innerHTML='<div class="ad-empty">Special releases, limited editions and artist announcements will be featured here.</div>';return;}
-      wrap.innerHTML=data.map(ad=>'<a class="shop-ad" href="'+escapeHTML(ad.link_url)+'" aria-label="'+escapeHTML(ad.title)+'"><img src="'+escapeHTML(ad.image_url)+'" alt="'+escapeHTML(ad.title)+'" loading="lazy"><span class="ad-label">HRMNX SHOP / FEATURED</span></a>').join("");
-    }catch(e){console.warn("Shop ads unavailable:",e);wrap.innerHTML="";}
-  }
-  async function load(){
-    if(!client){$("catalog-status").textContent="The shop catalog is temporarily unavailable.";return;}
-    try{
-      const [a,p]=await Promise.all([
-        client.from("artists").select("id,name,slug,avatar_url,banner_url").order("name"),
-        client.from("shop_products").select("id,slug,name,artist_name,artist_slug,format,edition,description,price,currency,image_url,available,is_active,sort_order,release_date").eq("is_active",true).order("sort_order",{ascending:true})
-      ]);
-      if(a.error)throw a.error;if(p.error)throw p.error;
-      artists=a.data||[];products=p.data||[];
-      const heroArt=document.querySelector(".hero-art");
-      const heroVisual=products.find(item=>item.image_url)?.image_url || artists.find(item=>item.banner_url)?.banner_url || artists.find(item=>item.avatar_url)?.avatar_url;
-      if(heroArt&&heroVisual){
-        const visual=document.createElement("img");
-        visual.className="hero-product-visual";
-        visual.src=heroVisual;
-        visual.alt="";
-        visual.loading="eager";
-        heroArt.prepend(visual);
-        heroArt.classList.add("has-product");
-      }
-      renderArtists();renderProducts(products);loadAds();
-    }catch(e){console.error("Hrmnx Shop catalog error:",e);$("catalog-status").textContent="We couldn't load the collection. Please try again later.";}
-  }
-  $("shop-search")?.addEventListener("input",e=>{
-    const q=e.target.value.trim().toLowerCase();
-    const filtered=products.filter(p=>[p.name,p.artist_name,p.format,p.edition].some(v=>String(v||"").toLowerCase().includes(q)));
-    renderProducts(filtered);
-    $("new")?.scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  const bag=JSON.parse(localStorage.getItem("hrmnx-shop-bag")||"[]");
-  if($("bag-count"))$("bag-count").textContent=bag.reduce((n,x)=>n+(Number(x.quantity)||1),0);
-  window.HrmnxShop={applyTheme(theme={}){const root=document.documentElement;const vars={backgroundColor:"--page",textColor:"--ink",accentColor:"--accent",panelColor:"--panel"};for(const [k,v] of Object.entries(vars))if(typeof theme[k]==="string")root.style.setProperty(v,theme[k]);}};
-  load();
+/* Hrmnx Shop storefront: live catalogue, KiKi artist profiles and custom fallback artwork. */
+(()=>{"use strict";
+const cfg={supabaseUrl:"https://bftgnubawqwvpbqkldpm.supabase.co",supabaseAnonKey:"sb_publishable_Uoky_Y8iSnzCu0wOa5_y-w_McGOJcJ4"};
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const client=window.supabase?.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);let products=[],artists=[];
+const t=k=>window.ShopLocale?.t(k)||k;
+const money=(v,c="EUR")=>v==null||v===""?"":new Intl.NumberFormat(({jp:"ja-JP",en:"en-GB",kr:"ko-KR",cn:"zh-CN"}[window.ShopLocale?.lang]||"ja-JP"),{style:"currency",currency:c}).format(Number(v));
+const palette=name=>{let h=0;for(const c of String(name||"H").toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return [["#d7eaf3","#8ebbd2"],["#e9e4d7","#a6b9b2"],["#e5e9f0","#9eb4c9"],["#e9e2e8","#b8a8b7"],["#dce9e4","#8faeaa"],["#eee8dc","#b8aa91"]][h%6]};
+const initials=name=>String(name||"H").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+function svgData(title,subtitle,kind){const colors=palette(title),a=colors[0],b=colors[1],label=kind==="avatar"?initials(title):String(title||"HRMNX").slice(0,28),sub=String(subtitle||"OFFICIAL HRMNX").slice(0,32);const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><pattern id="p" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 19h38M19 0v38" stroke="#fff" stroke-opacity=".22"/></pattern></defs><rect width="800" height="800" fill="url(#g)"/><circle cx="400" cy="350" r="255" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="400" cy="350" r="190" fill="none" stroke="#fff" stroke-opacity=".28"/><path d="M0 600 800 170M-40 740 740 -40" stroke="#fff" stroke-opacity=".15" stroke-width="2"/><rect width="800" height="800" fill="url(#p)"/><text x="400" y="'+(kind==="avatar"?440:395)+'" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="'+(kind==="avatar"?250:110)+'" letter-spacing="-8">'+esc(label)+'</text><text x="400" y="680" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="21" letter-spacing="8">'+esc(kind==="avatar"?"HRMNX ARTIST":sub)+'</text><text x="42" y="54" fill="#fff" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">HRMNX / SHOP</text><text x="758" y="754" text-anchor="end" fill="#fff" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">OFFICIAL</text></svg>';return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg)}
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',external='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>';
+function productCard(p){const image=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<img src="'+svgData(p.name,p.artist_name||"OFFICIAL EDITION","cover")+'" alt="'+esc(p.name)+' cover" loading="lazy">';return '<article class="product-card"><a class="product-image" href="product.html?product='+encodeURIComponent(p.slug)+'">'+image+'<span class="product-kind">'+esc(p.format||"Physical edition")+'</span></a><div class="product-meta"><div><a href="product.html?product='+encodeURIComponent(p.slug)+'" class="product-name">'+esc(p.name)+'</a><a class="product-detail" href="artist.html?artist='+encodeURIComponent(p.artist_slug||"")+'">'+esc(p.artist_name||"Hrmnx Artist")+'</a><p class="product-edition">'+esc(p.edition||"")+'</p></div><span class="product-price">'+(p.price!=null?esc(money(p.price,p.currency||"EUR")):'<small>'+esc(t("coming_soon"))+'</small>')+'</span></div><a class="product-action" href="product.html?product='+encodeURIComponent(p.slug)+'"><span>'+esc(t("product_view"))+'</span>'+external+'</a></article>'}
+function renderProducts(list){const grid=$("product-grid"),status=$("catalog-status");if(!grid)return;if(!list.length){grid.innerHTML='<div class="empty-state">'+esc(t("empty_products"))+'</div>';if(status)status.textContent="";return}if(status)status.textContent="";grid.innerHTML=list.map(productCard).join("")}
+function renderArtists(){const grid=$("artist-grid");if(!grid)return;if(!artists.length){grid.innerHTML='<p class="empty-state">'+esc(t("empty_artists"))+'</p>';return}grid.innerHTML=artists.map(a=>{const img=a.avatar_url||a.profile_avatar_url||a.banner_url,colors=palette(a.name),image=img?'<img src="'+esc(img)+'" alt="'+esc(a.name)+'" loading="lazy">':'<div class="artist-fallback-art" style="--avatar-a:'+colors[0]+';--avatar-b:'+colors[1]+'"><span>'+esc(initials(a.name))+'</span></div>',count=products.filter(p=>p.artist_slug===a.slug).length;return '<a class="artist-card" href="artist.html?artist='+encodeURIComponent(a.slug||a.username||"")+'">'+image+'<span class="artist-card-shade"></span><span class="artist-card-info"><strong>'+esc(a.name)+'</strong><small>'+count+' '+esc(t("products").toUpperCase())+'</small></span><span class="artist-arrow">'+arrow+'</span></a>'}).join("")}
+async function loadAds(){const wrap=$("shop-ads");if(!wrap||!client)return;try{const {data,error}=await client.from("shop_ads").select("id,title,image_url,link_url,placement").eq("is_active",true).in("placement",["homepage","both"]).order("sort_order",{ascending:true});if(error)throw error;if(!data?.length){wrap.innerHTML='<div class="ad-empty">'+esc(t("no_featured"))+'</div>';return}wrap.innerHTML=data.map(ad=>'<a class="shop-ad" href="'+esc(ad.link_url||"#")+'" aria-label="'+esc(ad.title)+'"><img src="'+esc(ad.image_url)+'" alt="'+esc(ad.title)+'" loading="lazy"><span class="ad-label">HRMNX SHOP / FEATURED</span></a>').join("")}catch(e){console.warn("Shop ads unavailable:",e);wrap.innerHTML=""}}
+async function load(){if(!client){$("catalog-status").textContent="The shop catalogue is temporarily unavailable.";return}try{const [a,p,profiles]=await Promise.all([client.from("artists").select("id,name,slug,avatar_url,banner_url,bio,description").order("name"),client.from("shop_products").select("id,slug,name,artist_name,artist_slug,format,edition,description,price,currency,image_url,available,is_active,sort_order,release_date").eq("is_active",true).order("sort_order",{ascending:true}),client.from("profiles").select("id,username,display_name,avatar_url,banner_url,profile_type,artist_id").eq("profile_type","artist")]);if(a.error)throw a.error;if(p.error)throw p.error;if(profiles.error)console.warn("Artist profiles could not be loaded:",profiles.error);products=p.data||[];const artistRows=a.data||[],byId=new Map(artistRows.map(x=>[String(x.id),x]));(profiles.data||[]).forEach(profile=>{const linked=profile.artist_id?byId.get(String(profile.artist_id)):null,key=linked?.id||profile.artist_id||profile.id;if(linked){linked.profile_avatar_url=profile.avatar_url||null;linked.username=profile.username;return}artistRows.push({id:key,name:profile.display_name||profile.username||"Hrmnx Artist",slug:profile.username||("artist-"+String(key)),avatar_url:null,profile_avatar_url:profile.avatar_url||null,banner_url:profile.banner_url||null,description:"",username:profile.username})});artists=artistRows;renderArtists();renderProducts(products);loadAds()}catch(e){console.error("Hrmnx Shop catalogue error:",e);$("catalog-status").textContent="We couldn't load the collection. Please try again later."}}
+$("shop-search")?.addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();renderProducts(products.filter(p=>[p.name,p.artist_name,p.format,p.edition].some(v=>String(v||"").toLowerCase().includes(q))))});
+const bag=JSON.parse(localStorage.getItem("hrmnx-shop-bag")||"[]");if($("bag-count"))$("bag-count").textContent=bag.reduce((n,x)=>n+(Number(x.quantity)||1),0);
+window.HrmnxShop={applyTheme(theme={}){const vars={backgroundColor:"--page",textColor:"--ink",accentColor:"--accent",panelColor:"--panel"};for(const[k,v]of Object.entries(vars))if(typeof theme[k]==="string")document.documentElement.style.setProperty(v,theme[k])},makeCover:svgData};load();
 })();
