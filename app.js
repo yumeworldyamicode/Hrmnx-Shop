@@ -49,6 +49,17 @@
       ]);
       if(a.error)throw a.error;if(p.error)throw p.error;
       artists=a.data||[];products=p.data||[];
+      const heroArt=document.querySelector(".hero-art");
+      const heroVisual=products.find(item=>item.image_url)?.image_url || artists.find(item=>item.banner_url)?.banner_url || artists.find(item=>item.avatar_url)?.avatar_url;
+      if(heroArt&&heroVisual){
+        const visual=document.createElement("img");
+        visual.className="hero-product-visual";
+        visual.src=heroVisual;
+        visual.alt="";
+        visual.loading="eager";
+        heroArt.prepend(visual);
+        heroArt.classList.add("has-product");
+      }
       renderArtists();renderProducts(products);loadAds();
     }catch(e){console.error("Hrmnx Shop catalog error:",e);$("catalog-status").textContent="We couldn't load the collection. Please try again later.";}
   }
