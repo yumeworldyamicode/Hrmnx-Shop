@@ -11,3 +11,53 @@
 @media(max-width:390px){.artist-grid,.product-grid{grid-template-columns:1fr}.search-wrap{width:39vw}.product-meta{flex-direction:row}.product-action{font-size:9px}}
 
 .checkout-main{max-width:1100px;margin:auto;padding:65px 5vw 100px}.checkout-main h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.07em;margin:8px 0 35px}.checkout-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.checkout-panel{background:#f7f6f2;padding:25px;border:1px solid #e4e2dc}.checkout-panel h2{font-size:16px;margin:0 0 18px}.checkout-panel p{font-size:12px;line-height:1.8;color:#777}.checkout-item{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid #ddd;font-size:12px}.checkout-panel .primary-link{margin-top:12px;opacity:.55;cursor:not-allowed;border:0}@media(max-width:700px){.checkout-layout{grid-template-columns:1fr}.checkout-main{padding:45px 6vw 70px}}
+
+
+/* Hrmnx Shop editorial storefront refresh */
+:root{--page:#f4f9fc;--ink:#172b3b;--muted:#667b8a;--line:#dce8ef;--accent:#a9dfff;--panel:#e7f2f8;--page-gradient:linear-gradient(145deg,#f6fbff 0%,#eaf5fb 52%,#f8fbfd 100%)}
+.announcement{background:#dceefa;color:#36546a;letter-spacing:.22em}
+.announcement span{color:#5d9ec8}
+.site-header{background:#f8fcffed;border-color:#dceaf2}
+.site-header nav a:hover,.site-footer a:hover{color:#4b91bd}
+.wordmark span{border-color:#9bbbd0}
+.search-wrap{background:#f3f9fd;border-color:#d9e8f1}
+.bag-link{border-color:#b9d1e1}
+.bag-link span{background:#a9dfff;color:#17364b}
+.hero{min-height:570px;padding-top:68px;padding-bottom:45px;gap:5vw}
+.hero-copy{max-width:570px}
+.hero h1{font-size:clamp(54px,7vw,96px);letter-spacing:-.085em;color:#18344a}
+.hero h1 em{color:#5488aa}
+.hero-description{color:#61798b}
+.status-dot{background:#6eaed4}
+.primary-link{background:#18384f;color:#fff;border-radius:3px}
+.primary-link span{color:#a9dfff}
+.hero-art{max-width:520px;aspect-ratio:1.12/1;border-radius:5px;background:linear-gradient(140deg,#d9effc,#a9d7f0 54%,#eaf7fd);box-shadow:0 24px 60px #44789520;color:#173b55;isolation:isolate}
+.hero-art::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#d9effc99,#b3ddf2aa 52%,#f3fbff99);z-index:-1}
+.hero-art-top,.hero-art-bottom{color:#315d78}
+.hero-art-center{z-index:2;mix-blend-mode:multiply}
+.hero-art-center span{letter-spacing:.48em}
+.hero-art-center strong{font-family:var(--font-display);font-weight:800;font-size:clamp(64px,8vw,104px);letter-spacing:-.1em;color:#204e6b}
+.hero-art-center i{color:#456f89}
+.hero-product-visual{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 56%;padding:12% 10%;z-index:1;mix-blend-mode:multiply;opacity:.92}
+.hero-art.has-product .hero-art-center{align-self:end;margin-bottom:12%;background:#eef8ffdc;padding:10px 17px;border-radius:3px;backdrop-filter:blur(8px)}
+.ad-section{background:#f1f8fc;padding-top:34px;padding-bottom:38px}
+.section-kicker{color:#5d829a}
+.shop-ad{border-radius:4px;background:#dceef8}
+.ad-label{border-radius:2px;color:#23455b}
+.artist-section{background:#f8fbfd}
+.artist-card{border-radius:4px;background:#d9edf8}
+.artist-card-shade{background:linear-gradient(transparent,#112d42c9)}
+.artist-card-info strong{letter-spacing:-.05em}
+.catalog-section{background:#fff}
+.product-image{border-radius:4px;background:#edf5fa}
+.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.product-kind{background:#f5fbffed;color:#365a72;border-radius:2px}
+.product-action{border-color:#c8dce9;border-radius:3px}
+.product-action:hover{background:#193c55;border-color:#193c55}
+.shop-note{background:#eaf5fb;border-color:#d8e9f2}
+.shop-note-mark{border-color:#91b7ce;color:#315d78}
+.site-footer{background:#f8fcff;border-color:#dceaf2}
+.site-footer .wordmark{color:#18344a}
+@media(max-width:760px){.hero{padding-top:48px}.hero-art{max-width:460px}}
+@media(max-width:650px){.ad-section{padding-top:25px;padding-bottom:28px}.hero-art{aspect-ratio:1/1.05}.hero-art-center strong{font-size:clamp(58px,17vw,90px)}}
