@@ -1,0 +1,19 @@
+(()=>{"use strict";
+const db=window.supabase.createClient("https://bftgnubawqwvpbqkldpm.supabase.co","sb_publishable_Uoky_Y8iSnzCu0wOa5_y-w_McGOJcJ4");
+const lang=(location.pathname.match(/^\/(jp|en|kr|cn)\//)||[])[1]||"en";
+const copy={
+en:{kicker:"THE OFFICIAL SEIUN STORE",title:"A little more <span>SEIUN</span> in your world.",intro:"Explore official SEIUN releases, special editions and carefully selected items. Delivered by SEIUN.",collection:"THE COLLECTION",count:"OFFICIAL ITEMS",view:"View product",about:"A store by SEIUN",aboutText:"The official SEIUN store brings together selected releases and special editions. Every item is presented by SEIUN and DigiShift Labels.",empty:"New SEIUN items will appear here as they become available.",home:"Store",items:"Collection",aboutNav:"About",bag:"Bag",all:"All rights reserved."},
+jp:{kicker:"SEIUN 公式ストア",title:"あなたの日常に、<span>SEIUN</span>を。",intro:"SEIUNの公式リリース、特別エディション、厳選アイテムをご紹介します。SEIUNからお届けします。",collection:"コレクション",count:"公式アイテム",view:"商品を見る",about:"SEIUNのストア",aboutText:"SEIUNの公式ストアでは、厳選されたリリースや特別エディションをご紹介します。すべてのアイテムをSEIUNとDigiShift Labelsがお届けします。",empty:"新しいアイテムを準備中です。",home:"ストア",items:"コレクション",aboutNav:"紹介",bag:"バッグ",all:"All rights reserved."},
+kr:{kicker:"SEIUN 공식 스토어",title:"일상에 더해지는 <span>SEIUN</span>.",intro:"SEIUN의 공식 발매작과 특별 에디션, 엄선된 아이템을 만나보세요. SEIUN이 전해드립니다.",collection:"컬렉션",count:"공식 상품",view:"상품 보기",about:"SEIUN 스토어",aboutText:"SEIUN 공식 스토어에서 엄선된 발매작과 특별 에디션을 만나보세요. 모든 상품은 SEIUN과 DigiShift Labels가 소개합니다.",empty:"새로운 SEIUN 상품을 준비하고 있습니다.",home:"스토어",items:"컬렉션",aboutNav:"소개",bag:"장바구니",all:"All rights reserved."},
+cn:{kicker:"SEIUN 官方商店",title:"让 <span>SEIUN</span> 融入你的日常。",intro:"探索 SEIUN 官方发行作品、特别版本与精选商品。由 SEIUN 为你呈现。",collection:"商品系列",count:"官方商品",view:"查看商品",about:"SEIUN 商店",aboutText:"SEIUN 官方商店汇集精选发行作品与特别版本。所有商品均由 SEIUN 与 DigiShift Labels 呈现。",empty:"更多 SEIUN 商品正在准备中。",home:"商店",items:"商品系列",aboutNav:"介绍",bag:"购物袋",all:"All rights reserved."}
+};
+const c=copy[lang]||copy.en,root=document.getElementById("seiun-products");
+const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const money=(v,currency="EUR")=>new Intl.NumberFormat(({jp:"ja-JP",en:"en-GB",kr:"ko-KR",cn:"zh-CN"}[lang]||"en-GB"),{style:"currency",currency}).format(Number(v));
+const bag=()=>{try{return JSON.parse(localStorage.getItem("hrmnx-shop-bag")||"[]")}catch{return[]}};
+const updateBag=()=>{const el=document.getElementById("seiun-bag-count");if(el)el.textContent=bag().reduce((n,x)=>n+(Number(x.quantity)||1),0)};
+updateBag();
+function card(p){const href="/"+lang+"/seiun/product"+encodeURIComponent(p.slug),image=p.image_url||"";return '<article class="seiun-product-card"><a class="seiun-product-image" href="'+href+'">'+(image?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(p.name)+'">':'<div class="seiun-image-fallback" aria-label="'+esc(p.name)+'">'+esc(p.name)+'</div>')+'</a><div class="seiun-product-meta"><div><a class="seiun-product-name" href="'+href+'">'+esc(p.name)+'</a><p class="seiun-product-edition">'+esc(p.edition||p.format||"SEIUN official item")+'</p></div><span class="seiun-product-price">'+(p.price!=null?esc(money(p.price,p.currency||"EUR")):"")+'</span></div><a class="seiun-product-link" href="'+href+'"><span>'+esc(c.view)+'</span><span aria-hidden="true">↗</span></a></article>'}
+async function load(){try{const r=await db.from("shop_products").select("*").eq("artist_slug","seiun").eq("is_active",true).order("sort_order");if(r.error)throw r.error;const products=r.data||[];root.innerHTML=products.length?products.map(card).join(""):'<p class="seiun-empty">'+esc(c.empty)+'</p>';const count=document.getElementById("seiun-product-count");if(count)count.textContent=String(products.length).padStart(2,"0")}catch(e){root.innerHTML='<p class="seiun-empty">'+esc(c.empty)+'</p>'}}
+load();
+})();
