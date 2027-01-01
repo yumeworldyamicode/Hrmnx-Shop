@@ -1,53 +1,43 @@
-/* Independent SEIUN product presentation. No Hrmnx Shop shell or decorative bubble artwork. */
-body.seiun-product-page{--seiun-blue:#86b5e8;--seiun-ink:#172b3b;background:linear-gradient(180deg,#eaf5fc 0,#f7fbfe 440px,#fff 900px);background-attachment:scroll;color:var(--seiun-ink);font-family:Inter,"DM Sans",Arial,sans-serif}
+/* SEIUN product page — restored playful chat-and-stars direction from Figma node 213:4 */
+body.seiun-product-page{--seiun-blue:#86b5e8;--seiun-ink:#111923;background:linear-gradient(180deg,#86b5e8 0%,#b4d2ef 32%,#e6f1fc 72%,#fff 100%);background-attachment:fixed;color:var(--seiun-ink);font-family:Inter,"DM Sans",Arial,sans-serif;overflow-x:hidden}
 body.seiun-product-page .announcement,body.seiun-product-page .site-header,body.seiun-product-page .site-footer{display:none!important}
-body.seiun-product-page .detail-main{max-width:1200px;margin:0 auto;padding:26px clamp(22px,6vw,88px) 90px}
-body.seiun-product-page .breadcrumbs{margin:4px 0 28px;color:#71899a;font-size:10px}
-body.seiun-product-page .breadcrumbs a{color:#52758d}
-body.seiun-product-page .seiun-product-layout{display:block;position:relative;isolation:isolate;max-width:1020px;margin:0 auto}
+body.seiun-product-page .detail-main{max-width:1280px;margin:0 auto;padding:24px clamp(22px,6vw,88px) 90px}
+body.seiun-product-page .breadcrumbs{margin:4px 0 25px;color:#fff;font-size:10px;text-shadow:0 1px 5px #527ca766}body.seiun-product-page .breadcrumbs a{color:#fff}
+body.seiun-product-page .seiun-product-layout{display:block;position:relative;isolation:isolate;max-width:1100px;margin:0 auto}
 body.seiun-product-page .seiun-product-layout:before,body.seiun-product-page .seiun-product-layout:after{display:none!important;content:none!important}
-body.seiun-product-page .seiun-product-hero{position:relative;padding:14px 0 48px}
-body.seiun-product-page .seiun-star{display:none!important}
-body.seiun-product-page .seiun-section-time{margin:0 0 22px;color:#6b91ad;text-align:left;text-shadow:none;font-size:10px;font-weight:700;letter-spacing:.13em}
-body.seiun-product-page .seiun-section-time span{display:none}
-body.seiun-product-page .seiun-hero-grid{display:grid;grid-template-columns:minmax(230px,360px) minmax(0,1fr);align-items:center;gap:clamp(34px,7vw,92px);max-width:100%;margin:0}
-body.seiun-product-page .seiun-cover-button{display:block;width:100%;aspect-ratio:1;border:1px solid #dce8ef;background:#edf5fa;padding:0;box-shadow:0 12px 30px #18334c12;cursor:zoom-in;overflow:hidden}
-body.seiun-product-page .seiun-cover{display:block;width:100%;height:100%;object-fit:cover}
-body.seiun-product-page .seiun-hero-copy{position:relative;min-width:0;padding:16px 0}
-body.seiun-product-page .seiun-title-bubble{position:static;width:auto;max-width:none;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
-body.seiun-product-page .seiun-title-bubble:after{display:none!important;content:none!important}
-body.seiun-product-page .seiun-title-bubble h1{margin:0;color:#172b3b;font-size:clamp(32px,4.7vw,58px);font-weight:750;line-height:1.04;letter-spacing:-.065em;overflow-wrap:anywhere}
-body.seiun-product-page .seiun-delivery{margin:17px 0 0;color:#6b8293;font-size:12px}
-body.seiun-product-page .seiun-price-cloud{position:static;width:auto;min-width:0;margin:30px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left}
-body.seiun-product-page .seiun-price-cloud:before{display:none!important;content:none!important}
-body.seiun-product-page .seiun-price-cloud span{display:inline-block;position:static;padding:0;border:0;border-radius:0;background:transparent;color:#345f7c;font-size:clamp(20px,2.4vw,27px);font-weight:750}
-body.seiun-product-page .seiun-buy-row{display:flex;align-items:center;justify-content:flex-start;gap:12px;max-width:none;margin:34px 0 0}
-body.seiun-product-page .seiun-cart-button{width:50px;height:50px;flex:0 0 50px;border:1px solid #cbdde8;border-radius:4px;background:#fff;box-shadow:none;display:grid;place-items:center;color:#426e89;cursor:pointer}
-body.seiun-product-page .seiun-cart-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body.seiun-product-page .seiun-cart-button:disabled{opacity:.45;cursor:not-allowed}
-body.seiun-product-page .seiun-cart-button.is-added{color:#477ca5;background:#edf6fb}
-body.seiun-product-page .seiun-permission-button{position:relative;flex:1;min-width:0;max-width:390px;min-height:50px;padding:12px 55px 12px 18px;border:1px solid #315c78;border-radius:4px;background:#315c78;box-shadow:none;color:#fff;text-align:left;font:600 12px Inter,"DM Sans",sans-serif}
-body.seiun-product-page .seiun-shop-mark{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:38px;height:22px;display:flex;align-items:center;justify-content:center}
-body.seiun-product-page .seiun-shop-mark img{display:block;width:100%;height:100%;object-fit:contain;max-width:38px;max-height:22px;filter:brightness(0) invert(1);opacity:.8}
-body.seiun-product-page .seiun-buy-caption{margin:12px 0 0;color:#8296a4;font-size:10px;text-align:left}
-body.seiun-product-page .seiun-description-section,body.seiun-product-page .seiun-related-section,body.seiun-product-page .seiun-reviews-section{position:relative;padding:34px 0 10px;border-top:1px solid #dce8ef}
-body.seiun-product-page .seiun-chat-bubble{position:static;max-width:none;margin:0;padding:24px 26px;background:#f6fafc;border:1px solid #e1ebf1;border-radius:4px;box-shadow:none}
-body.seiun-product-page .seiun-chat-bubble:after{display:none!important;content:none!important}
-body.seiun-product-page .seiun-chat-bubble p{margin:0;color:#435c6e;font-size:14px;line-height:1.8;font-weight:450;white-space:pre-line}
-body.seiun-product-page .seiun-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:none;margin:0}
-body.seiun-product-page .seiun-related-card{display:block;min-width:0;color:#304e63;font-size:11px;text-shadow:none}
-body.seiun-product-page .seiun-related-image{display:block;aspect-ratio:1;background:#edf4f8;border:1px solid #e0eaf0;box-shadow:none;overflow:hidden;margin-bottom:10px}
-body.seiun-product-page .seiun-related-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-body.seiun-product-page .seiun-related-card:hover img{transform:scale(1.025)}
-body.seiun-product-page .seiun-related-name{display:block;font-weight:700;line-height:1.4}
-body.seiun-product-page .seiun-related-edition{display:block;color:#8094a1;margin-top:4px}
-body.seiun-product-page .seiun-empty-note,body.seiun-product-page .seiun-reviews-empty{grid-column:1/-1;text-align:left;color:#6f8798;font-size:12px;padding:18px 20px;background:#f6fafc;border:1px solid #e1ebf1;border-radius:4px}
-body.seiun-product-page .seiun-reviews-empty{max-width:none;margin:0}
-body.seiun-product-page .seiun-image-modal{position:fixed;inset:0;z-index:1000;background:#0b1c2bd9;display:grid;place-items:center;padding:24px}
-body.seiun-product-page .seiun-image-modal img{max-width:min(90vw,850px);max-height:85vh;object-fit:contain;box-shadow:0 18px 55px #0006}
-body.seiun-product-page .seiun-image-modal button{position:absolute;top:18px;right:24px;border:0;background:#fff;color:#172c3c;border-radius:4px;width:42px;height:42px;font-size:28px;cursor:pointer}
-@media(max-width:680px){body.seiun-product-page .detail-main{padding:18px 20px 60px}body.seiun-product-page .seiun-hero-grid{grid-template-columns:minmax(110px,36%) minmax(0,1fr);gap:18px}body.seiun-product-page .seiun-cover-button{border-width:1px}body.seiun-product-page .seiun-title-bubble h1{font-size:clamp(23px,6vw,34px)}body.seiun-product-page .seiun-delivery{font-size:10px;margin-top:12px}body.seiun-product-page .seiun-price-cloud{margin-top:19px}body.seiun-product-page .seiun-price-cloud span{font-size:16px}body.seiun-product-page .seiun-buy-row{gap:9px;margin-top:24px}body.seiun-product-page .seiun-cart-button{width:44px;height:44px;flex-basis:44px}body.seiun-product-page .seiun-permission-button{font-size:10px;padding-left:12px;min-height:44px}body.seiun-product-page .seiun-chat-bubble{padding:17px 16px}body.seiun-product-page .seiun-chat-bubble p{font-size:12px}body.seiun-product-page .seiun-related-grid{gap:10px}body.seiun-product-page .seiun-related-card{font-size:9px}body.seiun-product-page .seiun-section-time{font-size:9px;margin-bottom:14px}body.seiun-product-page .seiun-description-section,body.seiun-product-page .seiun-related-section,body.seiun-product-page .seiun-reviews-section{padding-top:25px}}
-@media(max-width:380px){body.seiun-product-page .seiun-buy-row{gap:7px}body.seiun-product-page .seiun-permission-button{padding-right:44px;font-size:9px}body.seiun-product-page .seiun-shop-mark{right:9px;width:28px;height:17px}}
+body.seiun-product-page .seiun-product-hero{position:relative;padding:14px 0 55px}
+body.seiun-product-page .seiun-star{display:block!important;position:absolute;z-index:-1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 7px #38658b26)}
+body.seiun-product-page .seiun-star-one{width:clamp(170px,25vw,300px);height:auto;right:-4%;top:-50px;transform:rotate(13deg);opacity:.96}
+body.seiun-product-page .seiun-star-two{width:clamp(80px,11vw,130px);height:auto;left:-7%;top:230px;transform:rotate(-17deg);opacity:.88}
+body.seiun-product-page .seiun-star-three{width:clamp(65px,9vw,105px);height:auto;right:9%;bottom:0;transform:rotate(9deg);opacity:.9}
+body.seiun-product-page .seiun-section-time{margin:0 0 22px;color:#fff;text-align:center;text-shadow:0 1px 6px #4e79a566;font-size:12px;font-weight:500;letter-spacing:.02em}body.seiun-product-page .seiun-section-time span{display:none}
+body.seiun-product-page .seiun-hero-grid{display:grid;grid-template-columns:minmax(230px,350px) minmax(0,1fr);align-items:center;gap:clamp(35px,7vw,100px);max-width:100%;margin:0 auto}
+body.seiun-product-page .seiun-cover-button{display:block;width:100%;aspect-ratio:1;border:8px solid #fff;background:#d9eafa;padding:0;box-shadow:0 10px 15px #1e3d5a40;cursor:zoom-in;overflow:hidden}body.seiun-product-page .seiun-cover{display:block;width:100%;height:100%;object-fit:cover}
+body.seiun-product-page .seiun-hero-copy{position:relative;min-width:0;padding:22px 0}
+body.seiun-product-page .seiun-title-bubble{position:relative;width:max-content;max-width:min(100%,650px);padding:24px 30px;background:linear-gradient(110deg,#e2f0ff,#e9e9eb);border:0;border-radius:48px 48px 48px 8px;box-shadow:0 5px 8px #00000028}
+body.seiun-product-page .seiun-title-bubble:after{content:"";position:absolute;left:-12px;bottom:0;width:36px;height:32px;background:#e2f0ff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+body.seiun-product-page .seiun-title-bubble h1{position:relative;z-index:1;margin:0;color:#10151c;font-size:clamp(30px,4.4vw,56px);font-weight:750;line-height:1.13;letter-spacing:-.045em;overflow-wrap:anywhere}
+body.seiun-product-page .seiun-delivery{margin:17px 0 0;color:#fff;font-size:14px;text-shadow:0 1px 6px #4e79a566}
+body.seiun-product-page .seiun-price-cloud{position:relative;width:max-content;min-width:140px;margin:35px 0 0 auto;padding:14px 24px;border:0;border-radius:35px 35px 8px 35px;background:linear-gradient(110deg,#e2f0ff,#fff);box-shadow:0 4px 7px #00000030;text-align:center}
+body.seiun-product-page .seiun-price-cloud:before{content:"";position:absolute;right:-7px;bottom:0;width:22px;height:21px;background:#dceeff;clip-path:polygon(0 0,100% 100%,0 100%)}
+body.seiun-product-page .seiun-price-cloud span{display:inline-block;color:#fff;font-size:clamp(19px,2.4vw,27px);font-weight:750;text-shadow:0 1px 4px #6d9fc7}
+body.seiun-product-page .seiun-buy-row{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;max-width:680px;margin:35px auto 0}
+body.seiun-product-page .seiun-cart-button{width:58px;height:58px;flex:0 0 58px;border:1px solid #fff;border-radius:50%;background:#ffffffc9;box-shadow:0 3px 5px #00000035;display:grid;place-items:center;color:#8aaed0;cursor:pointer}
+body.seiun-product-page .seiun-cart-button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}body.seiun-product-page .seiun-cart-button:disabled{opacity:.5;cursor:not-allowed}body.seiun-product-page .seiun-cart-button.is-added{color:#477ca5;background:#edf6fb}
+body.seiun-product-page .seiun-permission-button{position:relative;flex:1;min-width:0;max-width:510px;min-height:54px;padding:13px 22px;border:1px solid #c5c5c7;border-radius:35px;background:linear-gradient(100deg,#e2f0ff,#fff);box-shadow:0 4px 6px #00000032;color:#b8bdc3;text-align:left;font:500 14px Inter,"DM Sans",sans-serif}
+body.seiun-product-page .seiun-buy-caption{margin:13px 0 0;color:#fff;font-size:10px;text-align:center;text-shadow:0 1px 5px #527ca766}
+body.seiun-product-page .seiun-description-section,body.seiun-product-page .seiun-related-section,body.seiun-product-page .seiun-reviews-section{position:relative;padding:22px 0 40px}
+body.seiun-product-page .seiun-description-section:before{content:"";position:absolute;z-index:-1;left:2%;right:2%;top:55px;bottom:20px;border:1px solid #fff;border-radius:34px 34px 34px 9px;background:linear-gradient(110deg,#e2f0fff2,#fffef0);box-shadow:0 5px 9px #00000018}
+body.seiun-product-page .seiun-chat-bubble{position:relative;max-width:100%;margin:0;padding:24px 30px;background:linear-gradient(110deg,#e2f0fff2,#fffef0);border:1px solid #fff;border-radius:30px 30px 30px 8px;box-shadow:0 5px 9px #00000018}
+body.seiun-product-page .seiun-chat-bubble:after{content:"";position:absolute;left:0;bottom:-13px;width:25px;height:22px;background:#e2f0ff;clip-path:polygon(0 0,100% 0,0 100%)}
+body.seiun-product-page .seiun-chat-bubble p{margin:0;color:#111923;font-size:clamp(13px,1.35vw,16px);line-height:1.65;font-weight:650;white-space:pre-line}
+body.seiun-product-page .seiun-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:900px;margin:0 auto}
+body.seiun-product-page .seiun-related-card{display:block;min-width:0;color:#fff;font-size:11px;text-align:center;text-shadow:0 1px 5px #416b8c88}
+body.seiun-product-page .seiun-related-image{display:block;aspect-ratio:1;background:#d9eafa;border:6px solid white;box-shadow:0 7px 12px #1e3d5a3d;overflow:hidden;margin-bottom:12px}
+body.seiun-product-page .seiun-related-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}body.seiun-product-page .seiun-related-card:hover img{transform:scale(1.035)}
+body.seiun-product-page .seiun-related-name{display:block;font-weight:750;line-height:1.4}body.seiun-product-page .seiun-related-edition{display:block;color:#f0f7ff;margin-top:5px}
+body.seiun-product-page .seiun-empty-note,body.seiun-product-page .seiun-reviews-empty{grid-column:1/-1;text-align:center;color:#425d75;font-size:12px;padding:18px 20px;background:#ffffffc9;border:1px solid #fff;border-radius:26px}body.seiun-product-page .seiun-reviews-empty{max-width:700px;margin:0 auto}
+body.seiun-product-page .seiun-image-modal{position:fixed;inset:0;z-index:1000;background:#0b1c2bd9;display:grid;place-items:center;padding:24px}body.seiun-product-page .seiun-image-modal img{max-width:min(90vw,850px);max-height:85vh;object-fit:contain;box-shadow:0 18px 55px #0006}body.seiun-product-page .seiun-image-modal button{position:absolute;top:18px;right:24px;border:0;background:#fff;color:#172c3c;border-radius:4px;width:42px;height:42px;font-size:28px;cursor:pointer}
+@media(max-width:680px){body.seiun-product-page .detail-main{padding:18px 18px 60px}body.seiun-product-page .seiun-hero-grid{grid-template-columns:minmax(110px,36%) minmax(0,1fr);gap:18px}body.seiun-product-page .seiun-cover-button{border-width:5px}body.seiun-product-page .seiun-title-bubble{padding:15px 17px;border-radius:30px 30px 30px 6px}body.seiun-product-page .seiun-title-bubble h1{font-size:clamp(22px,5.8vw,34px)}body.seiun-product-page .seiun-delivery{font-size:10px;margin-top:12px}body.seiun-product-page .seiun-price-cloud{margin-top:19px;padding:10px 16px;min-width:100px}body.seiun-product-page .seiun-price-cloud span{font-size:16px}body.seiun-product-page .seiun-buy-row{gap:9px;margin-top:25px}body.seiun-product-page .seiun-cart-button{width:46px;height:46px;flex-basis:46px}body.seiun-product-page .seiun-permission-button{font-size:11px;padding-left:17px;min-height:46px}body.seiun-product-page .seiun-chat-bubble{padding:18px 17px}body.seiun-product-page .seiun-chat-bubble p{font-size:12px}body.seiun-product-page .seiun-related-grid{gap:11px}body.seiun-product-page .seiun-related-card{font-size:9px}body.seiun-product-page .seiun-section-time{font-size:10px;margin-bottom:15px}body.seiun-product-page .seiun-description-section,body.seiun-product-page .seiun-related-section,body.seiun-product-page .seiun-reviews-section{padding:18px 0 28px}body.seiun-product-page .seiun-star-one{width:120px;right:-8%;top:-35px}body.seiun-product-page .seiun-star-two{width:60px;left:-8%;top:180px}body.seiun-product-page .seiun-star-three{width:55px;right:0}}
+@media(max-width:380px){body.seiun-product-page .seiun-buy-row{gap:7px}body.seiun-product-page .seiun-permission-button{padding:10px 12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){body.seiun-product-page *{scroll-behavior:auto!important;transition:none!important}}
-
-body.seiun-product-page .seiun-shop-mark{display:none!important}body.seiun-product-page .seiun-permission-button{padding-right:18px}
